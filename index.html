@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curriculum Vitae – Ariel Herrera</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f2f5;
+      color: #2d2d2d;
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,.12);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    /* ── Header ─────────────────────────────────────────────── */
+    header {
+      background: #1a3a5c;
+      color: #fff;
+      padding: 36px 40px 28px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    header .subtitle {
+      font-size: 1rem;
+      color: #a8c4e0;
+      margin-top: 4px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 16px;
+      font-size: .9rem;
+      color: #c8ddf0;
+    }
+
+    .contact-bar span { display: flex; align-items: center; gap: 6px; }
+
+    /* ── Two-column layout ───────────────────────────────────── */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+    }
+
+    /* ── Sidebar ─────────────────────────────────────────────── */
+    aside {
+      background: #f5f7fa;
+      padding: 32px 24px;
+      border-right: 1px solid #e2e6ea;
+    }
+
+    /* ── Main content ────────────────────────────────────────── */
+    main {
+      padding: 32px 36px;
+    }
+
+    /* ── Section titles ──────────────────────────────────────── */
+    .section-title {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #1a3a5c;
+      border-bottom: 2px solid #1a3a5c;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+    }
+
+    section { margin-bottom: 28px; }
+
+    /* ── Summary ─────────────────────────────────────────────── */
+    .summary p {
+      font-size: .95rem;
+      color: #444;
+    }
+
+    /* ── Experience ──────────────────────────────────────────── */
+    .job + .job { margin-top: 22px; }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .job-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1a3a5c;
+    }
+
+    .job-period {
+      font-size: .82rem;
+      color: #777;
+      white-space: nowrap;
+    }
+
+    .job-org {
+      font-size: .9rem;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    .job ul {
+      padding-left: 18px;
+      font-size: .9rem;
+      color: #444;
+    }
+
+    .job ul li { margin-bottom: 4px; }
+
+    /* ── Skills ──────────────────────────────────────────────── */
+    .skill-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .skill-list li {
+      font-size: .9rem;
+      padding: 5px 0;
+      border-bottom: 1px solid #e2e6ea;
+      color: #333;
+    }
+
+    .skill-list li:last-child { border-bottom: none; }
+
+    /* ── Education ───────────────────────────────────────────── */
+    .edu + .edu { margin-top: 16px; }
+
+    .edu-title {
+      font-weight: 700;
+      font-size: .95rem;
+      color: #1a3a5c;
+    }
+
+    .edu-org {
+      font-size: .85rem;
+      color: #555;
+    }
+
+    .edu-year {
+      font-size: .82rem;
+      color: #777;
+    }
+
+    .edu ul {
+      padding-left: 16px;
+      margin-top: 6px;
+      font-size: .87rem;
+      color: #444;
+    }
+
+    .edu ul li { margin-bottom: 3px; }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .body { grid-template-columns: 1fr; }
+      aside { border-right: none; border-bottom: 1px solid #e2e6ea; }
+      header { padding: 24px 20px; }
+      main, aside { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ── Header ──────────────────────────────────────────── -->
+    <header>
+      <h1>Ariel Herrera</h1>
+      <p class="subtitle">Personal Técnico en Informática</p>
+      <div class="contact-bar">
+        <span>📍 Emilio R. Coni 447 – Pergamino, Pcia. de Buenos Aires</span>
+        <span>✉️ <a href="mailto:ariel.herrera.al@gmail.com" style="color:#a8c4e0;">ariel.herrera.al@gmail.com</a></span>
+      </div>
+    </header>
+
+    <div class="body">
+
+      <!-- ── Sidebar ──────────────────────────────────────── -->
+      <aside>
+
+        <!-- Skills -->
+        <section>
+          <h2 class="section-title">Habilidades</h2>
+          <ul class="skill-list">
+            <li>Gestión administrativa</li>
+            <li>Recursos humanos</li>
+            <li>Liderazgo de equipos</li>
+            <li>Soporte técnico</li>
+            <li>Coordinación operativa</li>
+          </ul>
+        </section>
+
+        <!-- Education -->
+        <section>
+          <h2 class="section-title">Educación</h2>
+
+          <div class="edu">
+            <p class="edu-title">Tecnicatura en Gestión y Manejo Apícola</p>
+            <p class="edu-org">Universidad Nacional del Litoral</p>
+            <p class="edu-year">2023</p>
+          </div>
+
+          <div class="edu" style="margin-top:16px;">
+            <p class="edu-title">Informática y Tecnología</p>
+            <ul>
+              <li>Mantenimiento y Reparación de PC</li>
+              <li>Manejo de Redes Informáticas</li>
+              <li>Manejo avanzado de Excel y Word</li>
+              <li>Principios de Electrónica</li>
+              <li>Reparación de Celulares</li>
+              <li>Talleres de Redacción y Oratoria</li>
+            </ul>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- ── Main ─────────────────────────────────────────── -->
+      <main>
+
+        <!-- Summary -->
+        <section class="summary">
+          <h2 class="section-title">Resumen</h2>
+          <p>
+            Personal técnico con más de 25 años de experiencia en gestión
+            administrativa y recursos humanos, destacando en la coordinación
+            operativa con autoridades judiciales.
+          </p>
+        </section>
+
+        <!-- Experience -->
+        <section>
+          <h2 class="section-title">Experiencia Laboral</h2>
+
+          <div class="job">
+            <div class="job-header">
+              <span class="job-title">Personal Técnico (Informática)</span>
+              <span class="job-period">Mayo 1999 – Actualidad</span>
+            </div>
+            <p class="job-org">Policía Federal Argentina</p>
+            <ul>
+              <li>Gestión administrativa: redacción de notas y oficios judiciales, administración de legajos.</li>
+              <li>Supervisión de personal operativo y técnico, fomentando un ambiente de trabajo colaborativo.</li>
+              <li>Coordinación con fuerzas de seguridad y autoridades judiciales, asegurando una comunicación efectiva.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-header">
+              <span class="job-title">Técnico en Informática</span>
+              <span class="job-period">Mayo 1999 – Actualidad</span>
+            </div>
+            <p class="job-org">Policía Federal Argentina</p>
+            <ul>
+              <li>Mantenimiento y gestión de sistemas informáticos internos, asegurando su óptimo funcionamiento.</li>
+              <li>Implementación de nuevas tecnologías para mejorar procesos administrativos.</li>
+              <li>Capacitación de personal en nuevas herramientas tecnológicas.</li>
+            </ul>
+          </div>
+
+        </section>
+
+      </main>
+    </div><!-- /.body -->
+
+  </div><!-- /.page -->
+</body>
+</html>
