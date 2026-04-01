@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curriculum Vitae – Ariel Herrera</title>
+  <style>
+    /* ── Reset & base ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11pt;
+      color: #222;
+      background: #e8ecef;
+    }
+
+    /* ── Page container ───────────────────────────────────── */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      background: #fff;
+      box-shadow: 0 4px 24px rgba(0,0,0,.18);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ───────────────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, #0a2a5e 0%, #1565c0 100%);
+      color: #fff;
+      padding: 28px 36px 22px;
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      display: block;
+      position: absolute;
+      bottom: -14px;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background: linear-gradient(135deg, #0a2a5e 0%, #1565c0 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 0);
+    }
+
+    header h1 {
+      font-size: 26pt;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    header .subtitle {
+      font-size: 12pt;
+      margin-top: 4px;
+      opacity: .88;
+      letter-spacing: .5px;
+    }
+
+    header .contact-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 9.5pt;
+      opacity: .92;
+    }
+
+    header .contact-row span::before {
+      margin-right: 4px;
+    }
+
+    /* ── Objective banner ─────────────────────────────────── */
+    .objective-banner {
+      background: #e3f0fc;
+      border-left: 5px solid #1565c0;
+      padding: 12px 36px;
+      font-size: 10.5pt;
+      color: #0a2a5e;
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    /* ── Body layout ──────────────────────────────────────── */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 0;
+      flex: 1;
+      padding: 20px 36px 28px;
+    }
+
+    /* ── Sections ─────────────────────────────────────────── */
+    .main { padding-right: 24px; }
+    .sidebar { border-left: 2px solid #e0e7ef; padding-left: 20px; }
+
+    section { margin-bottom: 20px; }
+
+    section h2 {
+      font-size: 11.5pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #1565c0;
+      border-bottom: 2px solid #1565c0;
+      padding-bottom: 3px;
+      margin-bottom: 10px;
+    }
+
+    /* ── Experience / education entries ──────────────────── */
+    .entry { margin-bottom: 12px; }
+    .entry-header { display: flex; justify-content: space-between; align-items: baseline; }
+    .entry-title { font-weight: 700; font-size: 10.5pt; }
+    .entry-date { font-size: 9pt; color: #666; white-space: nowrap; }
+    .entry-place { font-size: 9.5pt; color: #444; font-style: italic; }
+    .entry ul { margin-top: 4px; padding-left: 16px; }
+    .entry li { font-size: 9.5pt; margin-bottom: 2px; }
+
+    /* ── Skills grid ──────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 10px;
+    }
+
+    .skill-item {
+      font-size: 9.5pt;
+      background: #f0f4fb;
+      border-radius: 4px;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .skill-item::before {
+      content: '✔';
+      color: #1565c0;
+      font-size: 8pt;
+      flex-shrink: 0;
+    }
+
+    /* ── Sidebar tags ─────────────────────────────────────── */
+    .tag-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .tag {
+      background: #0a2a5e;
+      color: #fff;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 8.5pt;
+      text-align: center;
+    }
+
+    .sidebar section h2 { font-size: 10pt; }
+
+    /* ── Antarctica seal ──────────────────────────────────── */
+    .antarctica-seal {
+      background: #0a2a5e;
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 8.5pt;
+    }
+
+    .antarctica-seal .emoji { font-size: 22pt; display: block; margin-bottom: 4px; }
+
+    /* ── Print styles ─────────────────────────────────────── */
+    @media print {
+      body { background: #fff; }
+      .page { margin: 0; box-shadow: none; width: 100%; }
+      @page { size: A4; margin: 0; }
+    }
+
+    /* ── Print button (screen only) ───────────────────────── */
+    .print-btn {
+      display: block;
+      width: 180px;
+      margin: 16px auto 0;
+      padding: 10px 0;
+      background: #1565c0;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 11pt;
+      cursor: pointer;
+      text-align: center;
+    }
+    .print-btn:hover { background: #0a2a5e; }
+    @media print { .print-btn { display: none; } }
+  </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨 Guardar / Imprimir PDF</button>
+
+<div class="page">
+
+  <!-- ══ HEADER ══════════════════════════════════════════════ -->
+  <header>
+    <h1>Ariel Herrera</h1>
+    <div class="subtitle">Técnico Polivalente · Operador de Radioaficionado · Programador</div>
+    <div class="contact-row">
+      <span>📍 Argentina</span>
+      <span>📧 herreraariel121@gmail.com</span>
+      <span>🔗 github.com/herreraariel121</span>
+    </div>
+  </header>
+
+  <!-- ══ OBJECTIVE ══════════════════════════════════════════ -->
+  <div class="objective-banner">
+    Postulante a la Bolsa de Trabajo de los Viajes a Base Marambio, Antártida.
+    Profesional con amplia capacidad técnica, adaptabilidad al trabajo en entornos
+    extremos y fuerte vocación de servicio.
+  </div>
+
+  <!-- ══ BODY ═══════════════════════════════════════════════ -->
+  <div class="body">
+
+    <!-- ── MAIN COLUMN ─────────────────────────────────────── -->
+    <div class="main">
+
+      <!-- Cursos y Capacitaciones -->
+      <section>
+        <h2>Cursos y Capacitaciones</h2>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Carpintería</span>
+          </div>
+          <ul>
+            <li>Técnicas de corte, ensamble y terminación de piezas en madera.</li>
+            <li>Mantenimiento y reparación de estructuras de madera.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Soldadura</span>
+          </div>
+          <ul>
+            <li>Soldadura eléctrica (MIG/MAG) y oxiacetilénica.</li>
+            <li>Reparación y unión de estructuras metálicas en campo.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Programación en Python</span>
+          </div>
+          <ul>
+            <li>Scripting, automatización de tareas y análisis de datos.</li>
+            <li>Desarrollo de herramientas de utilidad técnica.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Programación en Java</span>
+          </div>
+          <ul>
+            <li>Programación orientada a objetos, desarrollo de aplicaciones de escritorio.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Navegación a Vela</span>
+          </div>
+          <ul>
+            <li>Manejo de embarcaciones a vela, lectura de cartas náuticas y meteorología básica.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Habilidades Técnicas -->
+      <section>
+        <h2>Habilidades Técnicas</h2>
+        <div class="skills-grid">
+          <div class="skill-item">Albañilería y construcción</div>
+          <div class="skill-item">Conexiones e instalaciones de agua</div>
+          <div class="skill-item">Instalación y mantenimiento de artefactos a gas</div>
+          <div class="skill-item">Soldadura eléctrica y oxiacetilénica</div>
+          <div class="skill-item">Carpintería</div>
+          <div class="skill-item">Python · Java</div>
+          <div class="skill-item">Operador de Radioaficionado</div>
+          <div class="skill-item">Navegación a vela</div>
+          <div class="skill-item">Kayak de travesía</div>
+          <div class="skill-item">Natación</div>
+          <div class="skill-item">Matemática aplicada</div>
+          <div class="skill-item">Trabajo en equipo y entornos hostiles</div>
+        </div>
+      </section>
+
+      <!-- Perfil Antártico -->
+      <section>
+        <h2>Perfil para Trabajo Antártico</h2>
+        <div class="entry">
+          <ul>
+            <li>Experiencia en actividades al aire libre en condiciones climáticas adversas.</li>
+            <li>Kayakista experimentado: adaptación a maniobras en aguas frías y turbulentas.</li>
+            <li>Operador de radioaficionado: comunicaciones HF/VHF en zonas remotas.</li>
+            <li>Excelente manejo matemático aplicado a mediciones, cálculos estructurales y navegación.</li>
+            <li>Capacidad para realizar tareas de mantenimiento, construcción y reparación en campamento.</li>
+            <li>Conocimiento integral en sistemas de gas, agua y estructuras civiles.</li>
+          </ul>
+        </div>
+      </section>
+
+    </div><!-- /main -->
+
+    <!-- ── SIDEBAR ──────────────────────────────────────────── -->
+    <div class="sidebar">
+
+      <!-- Competencias Clave -->
+      <section>
+        <h2>Competencias</h2>
+        <div class="tag-list">
+          <div class="tag">🔧 Mantenimiento técnico</div>
+          <div class="tag">💻 Programación</div>
+          <div class="tag">📡 Radioaficionado</div>
+          <div class="tag">⛵ Náutica a vela</div>
+          <div class="tag">🛶 Kayak</div>
+          <div class="tag">🏊 Natación</div>
+          <div class="tag">🔢 Matemática</div>
+          <div class="tag">🧱 Albañilería</div>
+          <div class="tag">⚡ Soldadura</div>
+          <div class="tag">🪵 Carpintería</div>
+          <div class="tag">🚿 Plomería</div>
+          <div class="tag">🔥 Instalaciones gas</div>
+        </div>
+      </section>
+
+      <!-- Idiomas -->
+      <section style="margin-top:18px;">
+        <h2>Idiomas</h2>
+        <div class="tag-list">
+          <div class="tag">Español — Nativo</div>
+        </div>
+      </section>
+
+      <!-- Sello Antártida -->
+      <div class="antarctica-seal">
+        <span class="emoji">🧊</span>
+        <strong>Base Marambio</strong><br/>
+        Antártida Argentina<br/>
+        <small>Postulación Bolsa de Trabajo</small>
+      </div>
+
+    </div><!-- /sidebar -->
+
+  </div><!-- /body -->
+</div><!-- /page -->
+
+</body>
+</html>
